@@ -1,5 +1,6 @@
 fastapi
 uvicorn
+gunicorn
 groq
 python-dotenv
 python-multipart
