@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Priyansh Rai — Software &amp; AI Developer</title>
-  <meta name="description" content="Portfolio of Priyansh Rai — Computer Science undergraduate in Pune building practical full-stack web applications and applied AI systems." />
+  <meta name="description" content="Portfolio of Priyansh Rai — Computer Science student and Full-Stack / AI Developer in Pune, India building practical web applications and applied LLM systems." />
 
   <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,9 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('pr-theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          document.documentElement.setAttribute('data-theme', savedTheme);
+        var saved = localStorage.getItem('pr-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
         }
       } catch (e) {}
     })();
@@ -25,59 +25,59 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & THEME SYSTEM
+       DESIGN TOKENS — SWISS EDITORIAL STUDIO
        ========================================================================== */
-    :root {
-      /* Warm Ivory Light Mode (Default) */
-      --bg: #F6F5F1;
-      --surface: #FFFFFF;
-      --surface-hover: #F0EFEA;
-      --ink: #141413;
-      --muted: #5C5B57;
-      --subtle: #8A8882;
-      --accent: #D94E28;
-      --accent-soft: rgba(217, 78, 40, 0.08);
-      --border: rgba(20, 20, 19, 0.1);
-      --border-strong: rgba(20, 20, 19, 0.22);
-      --header-bg: rgba(246, 245, 241, 0.84);
-      --modal-backdrop: rgba(20, 20, 19, 0.45);
-      --status-green: #1F8A4C;
-      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
-      --shadow-md: 0 12px 32px rgba(20, 20, 19, 0.08);
-      --shadow-lg: 0 24px 64px rgba(20, 20, 19, 0.16);
+    :root,
+    [data-theme="dark"] {
+      /* Warm Obsidian (Default Dark Mode) */
+      --bg: #0E0E0D;
+      --bg-elevated: #151513;
+      --surface: #181816;
+      --surface-hover: #20201D;
+      --text: #F2F0EA;
+      --muted: #9B9890;
+      --subtle: #6E6B64;
+      --accent: #E05A36;
+      --accent-soft: rgba(224, 90, 54, 0.12);
+      --accent-border: rgba(224, 90, 54, 0.4);
+      --border: rgba(242, 240, 234, 0.1);
+      --border-strong: rgba(242, 240, 234, 0.22);
+      --header-bg: rgba(14, 14, 13, 0.84);
+      --tag-bg: rgba(242, 240, 234, 0.04);
+      --status-green: #34C770;
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.4);
+      --backdrop: rgba(0, 0, 0, 0.65);
 
-      /* Typography */
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-      /* Layout & Radii */
-      --max-w: 1160px;
+      --max-w: 1140px;
       --radius-sm: 6px;
       --radius-md: 12px;
-      --radius-lg: 16px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="dark"] {
-      /* Warm Obsidian Dark Mode */
-      --bg: #0E0E0D;
-      --surface: #161615;
-      --surface-hover: #1E1E1C;
-      --ink: #F2F1EC;
-      --muted: #9A9891;
-      --subtle: #6E6C66;
-      --accent: #E8633F;
-      --accent-soft: rgba(232, 99, 63, 0.12);
-      --border: rgba(242, 241, 236, 0.1);
-      --border-strong: rgba(242, 241, 236, 0.22);
-      --header-bg: rgba(14, 14, 13, 0.84);
-      --modal-backdrop: rgba(0, 0, 0, 0.72);
-      --status-green: #34C770;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+    [data-theme="light"] {
+      /* Warm Alabaster (Light Mode) */
+      --bg: #F6F4EE;
+      --bg-elevated: #EFECE4;
+      --surface: #FFFFFF;
+      --surface-hover: #F3F1EB;
+      --text: #141413;
+      --muted: #5A5853;
+      --subtle: #88857E;
+      --accent: #C94A29;
+      --accent-soft: rgba(201, 74, 41, 0.09);
+      --accent-border: rgba(201, 74, 41, 0.38);
+      --border: rgba(20, 20, 19, 0.1);
+      --border-strong: rgba(20, 20, 19, 0.22);
+      --header-bg: rgba(246, 244, 238, 0.86);
+      --tag-bg: rgba(20, 20, 19, 0.035);
+      --status-green: #1E874B;
+      --shadow-md: 0 14px 36px rgba(20, 20, 19, 0.08);
+      --backdrop: rgba(20, 20, 19, 0.45);
     }
 
     /* ==========================================================================
@@ -98,11 +98,11 @@
 
     body {
       background-color: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
-      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+      transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
     }
 
     a {
@@ -112,9 +112,9 @@
 
     button {
       font-family: inherit;
+      color: inherit;
       background: none;
       border: none;
-      color: inherit;
       cursor: pointer;
     }
 
@@ -141,215 +141,92 @@
     }
 
     /* ==========================================================================
-       CREDENTIALS & EDUCATION (#credentials)
+       STICKY HEADER & NAVIGATION
        ========================================================================== */
-    .credentials-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 4.5rem;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
-    .cert-header-bar {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
       gap: 1rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
     }
 
-    .col-heading {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
     }
 
-    .cert-header-bar .col-heading {
-      margin-bottom: 0;
-    }
-
-    .marquee-toggle-btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.9rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      transition: all 0.2s var(--ease);
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
     }
 
-    .marquee-toggle-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Seamless Auto-Scrolling Marquee */
-    .cert-marquee {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 0.5rem 0 1rem;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    }
-
-    .cert-track {
-      display: flex;
-      width: max-content;
-      animation: certMarquee 32s linear infinite;
-      will-change: transform;
-    }
-
-    .cert-marquee:hover .cert-track,
-    .cert-marquee:focus-within .cert-track,
-    .cert-track.paused {
-      animation-play-state: paused;
-    }
-
-    .cert-group {
-      display: flex;
-      gap: 1.25rem;
-      padding-right: 1.25rem;
-    }
-
-    @keyframes certMarquee {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* Editorial Credential Card */
-    .cert-card {
-      flex: 0 0 330px;
-      width: 330px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.35rem;
-      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-    }
-
-    .cert-card:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .cert-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .cert-icon-box {
-      width: 36px;
-      height: 36px;
+    .brand-mark {
+      width: 30px;
+      height: 30px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--tag-bg);
+      background: var(--text);
+      color: var(--bg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .cert-issuer-badge {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--tag-bg);
-      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
     }
 
-    .cert-card-title {
-      font-family: var(--font-sans);
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .cert-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .cert-arrow {
-      color: var(--muted);
-      flex-shrink: 0;
+    .live-clock {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      transition: color 0.2s ease, transform 0.2s var(--ease);
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding-left: 1.15rem;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
     }
 
-    .cert-card:hover .cert-arrow {
-      color: var(--accent);
-      transform: translate(2px, -2px);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.85rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .cert-marquee {
-        overflow-x: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-      .cert-track {
-        animation: none;
-      }
-      .cert-group[aria-hidden="true"] {
-        display: none;
-      }
-    }
-
-    /* Education Timeline */
-    .edu-timeline {
-      position: relative;
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--border-strong);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.25rem;
-    }
-
-    .edu-item {
-      position: relative;
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--ink);
+      color: var(--text);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .icon-btn {
@@ -358,31 +235,35 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
     .icon-btn:hover {
       border-color: var(--border-strong);
-      color: var(--ink);
+      color: var(--text);
       background: var(--surface-hover);
     }
 
-    /* Sun/Moon icon visibility */
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
 
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.65rem 1.2rem;
+      padding: 0.72rem 1.35rem;
       border-radius: var(--radius-sm);
       font-size: 0.875rem;
       font-weight: 500;
@@ -392,9 +273,9 @@
     }
 
     .btn-primary {
-      background: var(--ink);
+      background: var(--text);
       color: var(--bg);
-      border: 1px solid var(--ink);
+      border: 1px solid var(--text);
     }
 
     .btn-primary:hover {
@@ -406,12 +287,12 @@
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--ink);
+      color: var(--text);
       border: 1px solid var(--border-strong);
     }
 
     .btn-secondary:hover {
-      border-color: var(--ink);
+      border-color: var(--text);
       background: var(--surface-hover);
       transform: translateY(-1px);
     }
@@ -423,18 +304,9 @@
     }
 
     .btn-ghost:hover {
-      color: var(--ink);
+      color: var(--text);
       border-color: var(--border-strong);
       background: var(--surface);
-    }
-
-    .btn-sm {
-      padding: 0.48rem 0.9rem;
-      font-size: 0.8125rem;
-    }
-
-    .mobile-menu-btn {
-      display: none;
     }
 
     /* Mobile Drawer */
@@ -455,7 +327,7 @@
     .mobile-drawer-backdrop {
       position: absolute;
       inset: 0;
-      background: var(--modal-backdrop);
+      background: var(--backdrop);
       backdrop-filter: blur(4px);
     }
 
@@ -464,7 +336,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(320px, 85vw);
+      width: min(320px, 86vw);
       background: var(--bg);
       border-left: 1px solid var(--border);
       padding: 1.5rem;
@@ -490,19 +362,17 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      padding: 1.5rem 0;
-      gap: 0.25rem;
+      padding: 1.25rem 0;
     }
 
     .mobile-nav-list a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 0.5rem;
-      font-size: 1.125rem;
+      padding: 0.9rem 0.25rem;
+      font-size: 1.05rem;
       font-weight: 500;
       border-bottom: 1px solid var(--border);
-      color: var(--ink);
     }
 
     .mobile-drawer-footer {
@@ -513,126 +383,109 @@
     }
 
     /* ==========================================================================
-       HERO SECTION
+       HERO & ABOUT SECTION
        ========================================================================== */
     .hero {
-      padding: clamp(3.5rem, 8vw, 6.5rem) 0 0;
-    }
-
-    .hero-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 2rem;
-      margin-bottom: clamp(2rem, 5vw, 3.5rem);
+      padding: clamp(4rem, 9vw, 7rem) 0 clamp(4rem, 8vw, 6.5rem);
       border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
     }
 
-    .availability {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: clamp(2.5rem, 6vw, 4.5rem);
+      align-items: end;
+    }
+
+    .availability-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      color: var(--ink);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--status-green);
-      position: relative;
-    }
-
-    .status-dot::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: var(--status-green);
-      opacity: 0.35;
-      animation: statusPulse 2.4s ease-out infinite;
-    }
-
-    @keyframes statusPulse {
-      0% { transform: scale(0.7); opacity: 0.5; }
-      70% { transform: scale(1.7); opacity: 0; }
-      100% { transform: scale(1.7); opacity: 0; }
-    }
-
-    .hero-headline {
-      font-size: clamp(2.65rem, 6.2vw, 5.15rem);
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -0.035em;
-      max-width: 18ch;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
       margin-bottom: 1.75rem;
     }
 
-    .hero-headline .serif-italic {
-      font-size: 1.1em;
-      font-weight: 400;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-      padding-right: 0.04em;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-green);
+      box-shadow: 0 0 0 3px rgba(52, 199, 112, 0.2);
     }
 
-    .hero-bio {
-      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 6.6vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .accent-word {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-objective {
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
       color: var(--muted);
       max-width: 58ch;
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 2.25rem;
     }
 
-    .hero-actions {
+    .hero-objective strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.85rem;
-      margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
     }
 
-    .hero-index-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    .hero-aside {
       border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-index-item {
-      padding: 1.25rem 1rem 1.25rem 0;
+      padding-top: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 1.25rem;
     }
 
-    .hero-index-item:not(:first-child) {
-      padding-left: 1.25rem;
-      border-left: 1px solid var(--border);
+    .aside-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
     }
 
-    .hero-index-num {
+    .aside-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--subtle);
     }
 
-    .hero-index-label {
-      font-size: 0.9rem;
+    .aside-value {
+      font-size: 0.92rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--text);
     }
 
     /* ==========================================================================
-       SECTION STRUCTURE
+       SECTIONS BASE
        ========================================================================== */
-    .section {
-      padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+    section.editorial-section {
+      padding: clamp(4.5rem, 8.5vw, 7rem) 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -642,30 +495,31 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 1.5rem;
-      margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
     }
 
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
+    .section-index {
       display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
     }
 
     .section-title {
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
     }
 
     /* ==========================================================================
-       SELECTED WORK (#work)
+       PROJECTS SECTION (#projects)
        ========================================================================== */
-    .filter-tabs {
+    .filter-bar {
       display: inline-flex;
       padding: 4px;
       background: var(--surface);
@@ -674,54 +528,43 @@
       gap: 4px;
     }
 
-    .filter-tab {
+    .filter-btn {
       padding: 0.45rem 0.95rem;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--muted);
       border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
       transition: all 0.2s var(--ease);
     }
 
-    .filter-tab:hover {
-      color: var(--ink);
+    .filter-btn:hover {
+      color: var(--text);
     }
 
-    .filter-tab.active {
-      background: var(--ink);
+    .filter-btn.active {
+      background: var(--text);
       color: var(--bg);
     }
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
     }
 
     .project-card {
-      grid-column: span 6;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: clamp(1.5rem, 3vw, 2rem);
       display: flex;
       flex-direction: column;
-      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .project-card.featured {
-      grid-column: span 12;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.25rem;
-      align-items: start;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
     .project-card:hover {
-      transform: translateY(-3px);
       border-color: var(--border-strong);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
 
@@ -729,103 +572,55 @@
       display: none;
     }
 
-    .project-top {
+    .project-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      gap: 0.75rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--subtle);
+      margin-bottom: 1.15rem;
     }
 
-    .project-index {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .project-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.6rem;
+    .project-cat {
+      padding: 0.22rem 0.6rem;
       border-radius: var(--radius-pill);
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
     }
 
-    .project-title {
-      font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    .project-name {
+      font-family: var(--font-sans);
+      font-size: 1.4rem;
       font-weight: 600;
       letter-spacing: -0.025em;
-      margin-bottom: 0.75rem;
-      color: var(--ink);
+      margin-bottom: 0.65rem;
     }
 
-    .project-summary {
-      font-size: 0.95rem;
+    .project-desc {
+      font-size: 0.94rem;
       color: var(--muted);
       line-height: 1.68;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
 
-    .project-highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding: 1.25rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .project-highlights-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      margin-bottom: 0.35rem;
-    }
-
-    .project-highlights li {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      line-height: 1.5;
-    }
-
-    .project-highlights li::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-      margin-top: 0.5rem;
-    }
-
-    .tech-tags {
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
       margin-top: auto;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
 
-    .tech-tag {
+    .tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      padding: 0.28rem 0.65rem;
+      padding: 0.26rem 0.62rem;
       border-radius: 4px;
+      background: var(--tag-bg);
       border: 1px solid var(--border);
-      background: var(--bg);
       color: var(--muted);
     }
 
@@ -838,131 +633,105 @@
       border-top: 1px solid var(--border);
     }
 
-    .project-action {
+    .details-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--ink);
-      transition: color 0.2s;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text);
+      transition: color 0.2s ease;
     }
 
-    .project-card:hover .project-action {
+    .details-toggle:hover {
       color: var(--accent);
     }
 
-    .project-ext-link {
+    .details-toggle svg {
+      transition: transform 0.25s var(--ease);
+    }
+
+    .details-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .project-link {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      padding: 0.3rem 0.55rem;
-      border-radius: 4px;
-      transition: color 0.2s, background-color 0.2s;
+      transition: color 0.2s ease;
     }
 
-    .project-ext-link:hover {
-      color: var(--ink);
-      background: var(--bg);
+    .project-link:hover {
+      color: var(--accent);
     }
 
-    /* ==========================================================================
-       ABOUT & EDUCATION (#about)
-       ========================================================================== */
-    .about-grid {
+    /* Expandable Architecture & Details Panel */
+    .details-panel {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease);
     }
 
-    .about-narrative p {
-      font-size: 1.02rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
+    .details-panel.open {
+      grid-template-rows: 1fr;
     }
 
-    .about-narrative p:last-child {
-      margin-bottom: 0;
-    }
-
-    .about-narrative strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .edu-ledger {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .details-panel-inner {
       overflow: hidden;
     }
 
-    .edu-ledger-header {
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+    .details-content {
+      margin-top: 1.15rem;
+      padding: 1.1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .details-heading {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--subtle);
-      display: flex;
-      justify-content: space-between;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
     }
 
-    .edu-row {
-      padding: 1.35rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+    .details-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .edu-row:last-child {
-      border-bottom: none;
-    }
-
-    .edu-row-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .edu-school {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .edu-status {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .edu-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       gap: 0.5rem;
+    }
+
+    .details-list li {
       font-size: 0.85rem;
       color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      line-height: 1.55;
+    }
+
+    .details-list li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       TECHNICAL STACK (#stack)
+       SKILLS / TECHNICAL TOOLKIT (#skills)
        ========================================================================== */
-    .stack-matrix {
+    .toolkit-list {
       border-top: 1px solid var(--border);
     }
 
-    .stack-row {
+    .toolkit-row {
       display: grid;
       grid-template-columns: 240px 1fr;
       gap: 1.5rem;
@@ -971,115 +740,176 @@
       align-items: baseline;
     }
 
-    .stack-category {
+    .toolkit-label {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--subtle);
     }
 
-    .stack-items {
+    .toolkit-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
     }
 
-    .stack-chip {
+    .toolkit-chip {
       font-size: 0.88rem;
       font-weight: 500;
-      color: var(--ink);
+      padding: 0.44rem 0.9rem;
+      border-radius: var(--radius-sm);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.42rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      color: var(--text);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
     }
 
-    .stack-chip:hover {
-      border-color: var(--accent);
+    .toolkit-chip:hover {
+      border-color: var(--accent-border);
       color: var(--accent);
       transform: translateY(-1px);
     }
 
     /* ==========================================================================
-       CREDENTIALS (#credentials)
+       CREDENTIALS & EDUCATION (#credentials) — STATIC TWO-COLUMN LAYOUT
        ========================================================================== */
-    .cert-ledger {
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2.5rem, 6vw, 4.5rem);
+      align-items: start;
+    }
+
+    .col-heading {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .cert-list {
       border-top: 1px solid var(--border);
     }
 
-    .cert-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto 28px;
+    .cert-item {
+      display: flex;
       align-items: center;
-      gap: 1.5rem;
-      padding: 1.35rem 1rem;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.15rem 0.5rem;
       border-bottom: 1px solid var(--border);
-      transition: background-color 0.2s var(--ease);
+      transition: background-color 0.2s ease, padding-left 0.22s var(--ease);
     }
 
-    .cert-row:hover {
+    .cert-item:hover {
       background: var(--surface);
+      padding-left: 0.85rem;
     }
 
     .cert-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--text);
+      margin-bottom: 0.2rem;
     }
 
-    .cert-issuer {
+    .cert-meta {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .cert-date {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--subtle);
-      min-width: 72px;
-      text-align: right;
-    }
-
     .cert-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       color: var(--subtle);
-      transition: transform 0.22s var(--ease), color 0.22s var(--ease);
+      flex-shrink: 0;
+      display: inline-flex;
+      transition: color 0.2s ease, transform 0.22s var(--ease);
     }
 
-    .cert-row:hover .cert-arrow {
+    .cert-item:hover .cert-arrow {
       color: var(--accent);
       transform: translate(3px, -3px);
+    }
+
+    /* Education Timeline */
+    .edu-timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .edu-item {
+      position: relative;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -1.82rem;
+      top: 0.42rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    .edu-school {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-degree {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--subtle);
+    }
+
+    .edu-badge {
+      color: var(--accent);
     }
 
     /* ==========================================================================
        CONTACT & FOOTER (#contact)
        ========================================================================== */
     .contact-section {
-      padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+      padding: clamp(4.5rem, 8.5vw, 7rem) 0 clamp(3.5rem, 6vw, 5rem);
     }
 
-    .contact-headline {
-      font-size: clamp(2.1rem, 4.8vw, 3.75rem);
-      font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      max-width: 16ch;
+    .contact-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+      line-height: 1.05;
       margin-bottom: 1.25rem;
+      max-width: 16ch;
     }
 
-    .contact-sub {
-      font-size: 1.05rem;
+    .contact-lead {
+      font-size: 1rem;
       color: var(--muted);
-      max-width: 50ch;
-      margin-bottom: 2.5rem;
+      max-width: 52ch;
+      margin-bottom: 2.25rem;
     }
 
-    .contact-email-row {
+    .email-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1087,31 +917,30 @@
       margin-bottom: 2rem;
     }
 
-    .contact-email-link {
-      font-size: clamp(1.25rem, 3vw, 2.1rem);
+    .email-link {
+      font-size: clamp(1.2rem, 2.8vw, 1.95rem);
       font-weight: 600;
       letter-spacing: -0.025em;
-      color: var(--ink);
-      border-bottom: 2px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
       padding-bottom: 0.15rem;
-      transition: border-color 0.2s, color 0.2s;
+      transition: color 0.2s ease, border-color 0.2s ease;
       word-break: break-all;
     }
 
-    .contact-email-link:hover {
+    .email-link:hover {
       color: var(--accent);
       border-color: var(--accent);
     }
 
-    .contact-meta-actions {
+    .contact-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.85rem;
-      margin-bottom: 3rem;
+      margin-bottom: 2.75rem;
     }
 
-    .social-row {
+    .social-links {
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
@@ -1122,22 +951,22 @@
     .social-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
 
     .social-link:hover {
-      color: var(--ink);
+      color: var(--text);
     }
 
     .site-footer {
       border-top: 1px solid var(--border);
       padding: 1.75rem 0;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--subtle);
     }
 
@@ -1149,159 +978,25 @@
       gap: 1rem;
     }
 
-    .back-to-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .back-to-top:hover {
-      color: var(--ink);
-    }
-
     /* ==========================================================================
-       PROJECT ARCHITECTURE MODAL
-       ========================================================================== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: var(--modal-backdrop);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s var(--ease);
-    }
-
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      transform: translateY(16px) scale(0.98);
-      transition: transform 0.28s var(--ease);
-    }
-
-    .modal-overlay.open .modal-dialog {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      padding: 1.5rem 1.75rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      position: sticky;
-      top: 0;
-      background: var(--surface);
-      z-index: 2;
-    }
-
-    .modal-meta {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .modal-title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-    }
-
-    .modal-body {
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .modal-section-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      margin-bottom: 0.55rem;
-    }
-
-    .modal-text {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.72;
-    }
-
-    .modal-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .modal-list li {
-      font-size: 0.9rem;
-      color: var(--ink);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      line-height: 1.55;
-    }
-
-    .modal-list li::before {
-      content: '—';
-      color: var(--accent);
-      font-family: var(--font-mono);
-      flex-shrink: 0;
-    }
-
-    .modal-footer {
-      padding: 1.25rem 1.75rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--bg);
-    }
-
-    /* ==========================================================================
-       TOAST NOTIFICATION
+       FLOATING TOAST NOTIFICATION
        ========================================================================== */
     .toast {
       position: fixed;
       bottom: 1.5rem;
       right: 1.5rem;
-      z-index: 400;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 0.75rem 1.15rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 500;
+      z-index: 300;
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 500;
       box-shadow: var(--shadow-md);
-      transform: translateY(20px);
+      transform: translateY(18px);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s var(--ease);
@@ -1313,12 +1008,12 @@
     }
 
     /* ==========================================================================
-       SCROLL REVEAL ANIMATION
+       SCROLL REVEAL
        ========================================================================== */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
 
     .reveal.visible {
@@ -1329,86 +1024,32 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .status-dot::after { animation: none; }
     }
 
     /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .edu-timeline {
+      .hero-grid,
+      .projects-grid,
+      .credentials-grid {
         grid-template-columns: 1fr;
       }
 
       .toolkit-row {
         grid-template-columns: 1fr;
-        gap: 0.9rem;
+        gap: 0.85rem;
       }
     }
 
     @media (max-width: 768px) {
-      .container, .nav-inner {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-      }
-
-      .cert-card {
-        flex: 0 0 285px;
-        width: 285px;
-        padding: 1.25rem;
-      }
-
       .nav-links,
-      .nav-resume-desktop {
+      .live-clock {
         display: none;
       }
 
       .mobile-menu-btn {
         display: inline-flex;
-      }
-
-      .hero-index-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-index-item:nth-child(3) {
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid var(--border);
-      }
-
-      .hero-index-item:nth-child(4) {
-        border-top: 1px solid var(--border);
-      }
-
-      .project-card {
-        grid-column: span 12;
-      }
-
-      .cert-row {
-        grid-template-columns: 1fr 24px;
-        gap: 0.35rem 1rem;
-        padding: 1.15rem 0.5rem;
-      }
-
-      .cert-issuer,
-      .cert-date {
-        grid-column: 1;
-        text-align: left;
-      }
-
-      .cert-arrow {
-        grid-column: 2;
-        grid-row: 1 / span 3;
       }
     }
   </style>
@@ -1416,48 +1057,44 @@
 <body id="top">
 
   <!-- ========================================================================
-       STICKY NAVIGATION
+       STICKY HEADER
        ======================================================================== -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Priyansh Rai Home">
-        <span class="brand-mark">PR</span>
-        <span>Priyansh Rai</span>
-      </a>
+      <div class="nav-left">
+        <a href="#top" class="brand" aria-label="Priyansh Rai Home">
+          <span class="brand-mark">PR</span>
+          <span>Priyansh Rai</span>
+        </a>
+        <div class="live-clock" id="pune-clock" aria-live="polite">
+          <span>Pune, IN</span>
+          <span>&middot;</span>
+          <span id="clock-time">--:--:-- IST</span>
+        </div>
+      </div>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#stack">Stack</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#credentials">Credentials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark mode">
-          <!-- Sun Icon -->
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
           <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon Icon -->
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <a href="resume.pdf" download="Priyansh_Rai_Resume.pdf" class="btn btn-primary btn-sm nav-resume-desktop">
-          <span>Resume</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        </a>
-
-        <button id="mobile-menu-open" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" id="mobile-menu-open" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1468,7 +1105,7 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
     <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
@@ -1477,7 +1114,7 @@
           <span class="brand-mark">PR</span>
           <span>Priyansh Rai</span>
         </span>
-        <button id="mobile-menu-close" class="icon-btn" aria-label="Close menu">
+        <button type="button" id="mobile-menu-close" class="icon-btn" aria-label="Close menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1486,11 +1123,11 @@
       </div>
 
       <ul class="mobile-nav-list">
-        <li><a href="#work" class="mobile-nav-link">Work <span class="mono" style="font-size:0.75rem;color:var(--subtle)">01</span></a></li>
-        <li><a href="#about" class="mobile-nav-link">About <span class="mono" style="font-size:0.75rem;color:var(--subtle)">02</span></a></li>
-        <li><a href="#stack" class="mobile-nav-link">Stack <span class="mono" style="font-size:0.75rem;color:var(--subtle)">03</span></a></li>
-        <li><a href="#credentials" class="mobile-nav-link">Credentials <span class="mono" style="font-size:0.75rem;color:var(--subtle)">04</span></a></li>
-        <li><a href="#contact" class="mobile-nav-link">Contact <span class="mono" style="font-size:0.75rem;color:var(--subtle)">05</span></a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#credentials" class="mobile-nav-link">Credentials</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
       </ul>
 
       <div class="mobile-drawer-footer">
@@ -1506,267 +1143,269 @@
 
   <main>
     <!-- ======================================================================
-         HERO SECTION
+         HERO & ABOUT (#about)
          ====================================================================== -->
-    <section class="hero">
+    <section id="about" class="hero">
       <div class="container">
-        <div class="hero-meta-bar reveal">
-          <div class="availability">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Open to Software &amp; AI Engineering roles</span>
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="availability-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for Fresher Roles &amp; Internships</span>
+            </div>
+
+            <h1 class="hero-title">
+              Priyansh Rai —<br />
+              Building <span class="accent-word">practical</span> web &amp; AI software.
+            </h1>
+
+            <p class="hero-objective">
+              Computer Science student based in Pune, India. I turn ideas into practical, deployed solutions using <strong>Python, Django, FastAPI, SQL, and applied LLM pipelines</strong> — eager to start my career, learn from experienced engineers, and contribute to meaningful products.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary">
+                <span>View Selected Work</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+
+              <a href="resume.pdf" download="Priyansh_Rai_Resume.pdf" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+            </div>
           </div>
-          <div id="pune-clock" aria-live="polite">Pune, IN · --:-- IST</div>
-        </div>
 
-        <h1 class="hero-headline reveal">
-          Priyansh Rai — Building <span class="serif-italic">practical</span> web apps &amp; AI systems.
-        </h1>
-
-        <p class="hero-bio reveal">
-          Computer Science undergraduate in Pune focused on Python, Django, FastAPI, and applied LLM pipelines — turning real-world ideas into deployed, reliable software.
-        </p>
-
-        <div class="hero-actions reveal">
-          <a href="#work" class="btn btn-primary">
-            <span>Explore Selected Work</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
-          </a>
-
-          <a href="resume.pdf" download="Priyansh_Rai_Resume.pdf" class="btn btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Download Resume</span>
-          </a>
-
-          <button type="button" class="btn btn-ghost copy-email-btn" data-email="priyanshhrai819@gmail.com">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span class="copy-label">Copy Email</span>
-          </button>
-        </div>
-
-        <div class="hero-index-strip reveal">
-          <div class="hero-index-item">
-            <span class="hero-index-num">01</span>
-            <span class="hero-index-label">Full-Stack Web</span>
-          </div>
-          <div class="hero-index-item">
-            <span class="hero-index-num">02</span>
-            <span class="hero-index-label">Applied AI &amp; RAG</span>
-          </div>
-          <div class="hero-index-item">
-            <span class="hero-index-num">03</span>
-            <span class="hero-index-label">Backend Systems</span>
-          </div>
-          <div class="hero-index-item">
-            <span class="hero-index-num">04</span>
-            <span class="hero-index-label">Data &amp; SQL</span>
-          </div>
+          <aside class="hero-aside reveal" aria-label="Quick Profile Summary">
+            <div class="aside-row">
+              <span class="aside-label">Location</span>
+              <span class="aside-value">Pune, Maharashtra, India</span>
+            </div>
+            <div class="aside-row">
+              <span class="aside-label">Focus</span>
+              <span class="aside-value">Full-Stack Web &amp; Applied AI</span>
+            </div>
+            <div class="aside-row">
+              <span class="aside-label">Education</span>
+              <span class="aside-value">B.Sc. Computer Science (Pursuing)</span>
+            </div>
+            <div class="aside-row">
+              <span class="aside-label">Core Stack</span>
+              <span class="aside-value">Python · Django · FastAPI · SQL</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SELECTED WORK (#work)
+         01 / SELECTED PROJECTS (#projects)
          ====================================================================== -->
-    <section id="work" class="section">
+    <section id="projects" class="editorial-section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-eyebrow">01 / Selected Work</span>
-            <h2 class="section-title">Systems shipped from <span class="serif-italic">concept</span> to code.</h2>
+            <span class="section-index">01 / Selected Work</span>
+            <h2 class="section-title">Projects &amp; <span class="serif-italic">Architecture</span></h2>
           </div>
 
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
-            <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All (4)</button>
-            <button class="filter-tab" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
-            <button class="filter-tab" role="tab" aria-selected="false" data-filter="ai">AI &amp; LLM</button>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI / LLM</button>
           </div>
         </div>
 
         <div class="projects-grid">
-          <!-- 01 · theHelpers (Featured) -->
-          <article class="project-card featured reveal" data-categories="fullstack" data-project-id="thehelpers" tabindex="0" role="button" aria-label="View architecture details for theHelpers">
-            <div style="display:flex;flex-direction:column;height:100%;">
-              <div class="project-top">
-                <div style="display:flex;align-items:center;gap:0.75rem;">
-                  <span class="project-index">01</span>
-                  <span>Nov 2025 – Jan 2026</span>
-                </div>
-                <span class="project-badge">Featured · Full-Stack</span>
-              </div>
-
-              <h3 class="project-title">theHelpers</h3>
-              <p class="project-summary">
-                A full-stack, two-sided local service marketplace connecting people who need immediate assistance with vetted local helpers. Architected in Django to handle complex user roles, end-to-end task fulfillment, payments, and real-time communication.
-              </p>
-
-              <div class="tech-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Django</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Django Allauth</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Razorpay</span>
-                <span class="tech-tag">Pabbly Connect</span>
-              </div>
-
-              <div class="project-footer">
-                <span class="project-action">
-                  <span>View Architecture</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </span>
-                <a href="https://github.com/priyanshrai819/thehelper" target="_blank" rel="noopener" class="project-ext-link" onclick="event.stopPropagation()">
-                  <span>GitHub</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-              </div>
+          <!-- 01 · theHelpers -->
+          <article class="project-card reveal" data-categories="fullstack">
+            <div class="project-meta">
+              <span>Nov 2025 – Jan 2026</span>
+              <span class="project-cat">Full-Stack</span>
             </div>
-
-            <div class="project-highlights">
-              <div class="project-highlights-label">Core Engineering</div>
-              <ul class="project-highlights" style="border:none;padding:0;background:transparent;">
-                <li>Role-based architecture separating task posters and service helpers</li>
-                <li>Real-time request tracking and responsive task lifecycle dashboard</li>
-                <li>Secure in-app messaging between clients and assigned helpers</li>
-                <li>Razorpay payment gateway integration and Pabbly Connect automated mail workflows</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- 02 · TalkToContent -->
-          <article class="project-card reveal" data-categories="ai" data-project-id="talktocontent" tabindex="0" role="button" aria-label="View architecture details for TalkToContent">
-            <div class="project-top">
-              <div style="display:flex;align-items:center;gap:0.75rem;">
-                <span class="project-index">02</span>
-                <span>Feb 2026</span>
-              </div>
-              <span class="project-badge">AI &amp; LLM</span>
-            </div>
-
-            <h3 class="project-title">TalkToContent</h3>
-            <p class="project-summary">
-              Multi-modal content summarizer and interactive document chat web app. Powered by a FastAPI backend pairing the Gemini API with NVIDIA NIM to run a RAG pipeline that extracts clear, accurate answers straight from uploaded material.
+            <h3 class="project-name">theHelpers</h3>
+            <p class="project-desc">
+              A full-stack, two-sided local service marketplace connecting individuals requiring immediate assistance with vetted local helpers, streamlining task delegation and service fulfillment.
             </p>
-
-            <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Gemini API</span>
-              <span class="tech-tag">NVIDIA NIM</span>
-              <span class="tech-tag">RAG</span>
+            <div class="tag-list">
+              <span class="tag">Django</span>
+              <span class="tag">Django Allauth</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Razorpay</span>
+              <span class="tag">Pabbly Connect</span>
             </div>
-
             <div class="project-footer">
-              <span class="project-action">
-                <span>View Architecture</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              <button type="button" class="details-toggle" aria-expanded="false" aria-controls="details-thehelpers">
+                <span>Architecture &amp; Details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
-              </span>
-              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener" class="project-ext-link" onclick="event.stopPropagation()">
+              </button>
+              <a href="https://github.com/priyanshrai819/thehelper" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>GitHub</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
+            </div>
+            <div class="details-panel" id="details-thehelpers">
+              <div class="details-panel-inner">
+                <div class="details-content">
+                  <div class="details-heading">System Highlights</div>
+                  <ul class="details-list">
+                    <li>Architected Django backend supporting complex user roles for task posters and helpers.</li>
+                    <li>Engineered real-time request tracking and a responsive dashboard for full task lifecycle management.</li>
+                    <li>Built a secure in-app chat system, integrated Razorpay payments, and automated email support via Pabbly Connect.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · Resume-Evaluator -->
+          <article class="project-card reveal" data-categories="ai">
+            <div class="project-meta">
+              <span>Dec 2026</span>
+              <span class="project-cat">AI / LLM</span>
+            </div>
+            <h3 class="project-name">Resume-Evaluator</h3>
+            <p class="project-desc">
+              Automated resume screening tool that compares a resume against a job description, scoring the match out of 100 while surfacing missing skills, issues, and actionable recommendations.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Groq API</span>
+              <span class="tag">Pydantic</span>
+              <span class="tag">Structured JSON</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="details-toggle" aria-expanded="false" aria-controls="details-resume">
+                <span>Architecture &amp; Details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="details-panel" id="details-resume">
+              <div class="details-panel-inner">
+                <div class="details-content">
+                  <div class="details-heading">Pipeline Architecture</div>
+                  <ul class="details-list">
+                    <li>Splits screening into a focused 3-stage pipeline: job description parsing, resume text extraction &amp; parsing, and fit evaluation.</li>
+                    <li>Powered by the Groq API for fast inference with concise, targeted improvement feedback.</li>
+                    <li>Uses Pydantic schemas to strictly validate and guarantee clean, reliable structured JSON outputs.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 03 · NutriTrack -->
-          <article class="project-card reveal" data-categories="fullstack ai" data-project-id="nutritrack" tabindex="0" role="button" aria-label="View architecture details for NutriTrack">
-            <div class="project-top">
-              <div style="display:flex;align-items:center;gap:0.75rem;">
-                <span class="project-index">03</span>
-                <span>Jul 2026 – Sep 2026</span>
-              </div>
-              <span class="project-badge">Full-Stack · AI</span>
+          <article class="project-card reveal" data-categories="fullstack ai">
+            <div class="project-meta">
+              <span>Jul 2026 – Sep 2026</span>
+              <span class="project-cat">Full-Stack · AI / LLM</span>
             </div>
-
-            <h3 class="project-title">NutriTrack</h3>
-            <p class="project-summary">
-              Daily fitness, workout, and nutrition tracking web app built without relying on third-party calorie databases. Uses Flask, SQLAlchemy, and SQLite with token-optimized LLM API prompts to calculate calories, protein, and macros from everyday logs.
+            <h3 class="project-name">NutriTrack</h3>
+            <p class="project-desc">
+              Daily fitness, workout, and nutrition tracking web app built without relying on third-party calorie databases, calculating calories, protein, and macros from everyday meal and exercise logs.
             </p>
-
-            <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Flask</span>
-              <span class="tech-tag">SQLAlchemy</span>
-              <span class="tech-tag">SQLite</span>
-              <span class="tech-tag">LLM API</span>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">SQLAlchemy</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">LLM API</span>
             </div>
-
             <div class="project-footer">
-              <span class="project-action">
-                <span>View Architecture</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              <button type="button" class="details-toggle" aria-expanded="false" aria-controls="details-nutritrack">
+                <span>Architecture &amp; Details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
-              </span>
-              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener" class="project-ext-link" onclick="event.stopPropagation()">
+              </button>
+              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>GitHub</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
+            </div>
+            <div class="details-panel" id="details-nutritrack">
+              <div class="details-panel-inner">
+                <div class="details-content">
+                  <div class="details-heading">System Highlights</div>
+                  <ul class="details-list">
+                    <li>Flask backend paired with SQLAlchemy ORM and SQLite for lightweight, persistent daily logging.</li>
+                    <li>Eliminates rigid third-party calorie databases by computing nutrition metrics via LLM API calls.</li>
+                    <li>Engineered compact, log-specific prompts to minimize token usage and keep long-term tracking cost-effective.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- 04 · Resume-Evaluator -->
-          <article class="project-card reveal" data-categories="ai" data-project-id="resumeevaluator" tabindex="0" role="button" aria-label="View architecture details for Resume-Evaluator" style="grid-column: span 12;">
-            <div class="project-top">
-              <div style="display:flex;align-items:center;gap:0.75rem;">
-                <span class="project-index">04</span>
-                <span>Dec 2026</span>
-              </div>
-              <span class="project-badge">AI &amp; LLM</span>
+          <!-- 04 · TalkToContent -->
+          <article class="project-card reveal" data-categories="ai">
+            <div class="project-meta">
+              <span>Feb 2026</span>
+              <span class="project-cat">AI / LLM</span>
             </div>
-
-            <h3 class="project-title">Resume-Evaluator</h3>
-            <p class="project-summary" style="max-width:74ch;">
-              Automated resume screening pipeline that compares a candidate's resume against a job description, scoring the match out of 100 while surfacing missing skills, issues, recommendations, and concise feedback. Powered by the Groq API in a three-stage workflow with Pydantic enforcing clean, reliable structured JSON outputs.
+            <h3 class="project-name">TalkToContent</h3>
+            <p class="project-desc">
+              Multi-modal content summarizer and interactive RAG chat web application that lets users query and extract accurate answers directly from their uploaded files.
             </p>
-
-            <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Groq API</span>
-              <span class="tech-tag">Pydantic</span>
-              <span class="tech-tag">Structured JSON</span>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">NVIDIA NIM</span>
+              <span class="tag">RAG</span>
             </div>
-
             <div class="project-footer">
-              <span class="project-action">
-                <span>View Architecture</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              <button type="button" class="details-toggle" aria-expanded="false" aria-controls="details-talktocontent">
+                <span>Architecture &amp; Details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
-              </span>
-              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener" class="project-ext-link" onclick="event.stopPropagation()">
+              </button>
+              <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener noreferrer" class="project-link">
                 <span>GitHub</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
+            </div>
+            <div class="details-panel" id="details-talktocontent">
+              <div class="details-panel-inner">
+                <div class="details-content">
+                  <div class="details-heading">RAG Pipeline</div>
+                  <ul class="details-list">
+                    <li>Built on an asynchronous FastAPI backend for responsive multi-modal file ingestion and querying.</li>
+                    <li>Pairs the Gemini API with NVIDIA NIM to power a Retrieval-Augmented Generation (RAG) workflow.</li>
+                    <li>Delivers grounded summaries and direct Q&amp;A straight from uploaded documents without manual digging.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -1774,9 +1413,70 @@
     </section>
 
     <!-- ======================================================================
-         03 / CREDENTIALS & EDUCATION
+         02 / TECHNICAL TOOLKIT (#skills)
          ====================================================================== -->
-    <section id="credentials">
+    <section id="skills" class="editorial-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">02 / Technical Toolkit</span>
+            <h2 class="section-title">Languages, Frameworks &amp; <span class="serif-italic">Cloud</span></h2>
+          </div>
+        </div>
+
+        <div class="toolkit-list">
+          <div class="toolkit-row reveal">
+            <div class="toolkit-label">Languages &amp; Databases</div>
+            <div class="toolkit-tags">
+              <span class="toolkit-chip">Python</span>
+              <span class="toolkit-chip">C / C++</span>
+              <span class="toolkit-chip">JavaScript</span>
+              <span class="toolkit-chip">Java Fundamentals</span>
+              <span class="toolkit-chip">HTML</span>
+              <span class="toolkit-chip">CSS</span>
+              <span class="toolkit-chip">SQL</span>
+              <span class="toolkit-chip">PostgreSQL</span>
+              <span class="toolkit-chip">MongoDB</span>
+            </div>
+          </div>
+
+          <div class="toolkit-row reveal">
+            <div class="toolkit-label">Frameworks &amp; Libraries</div>
+            <div class="toolkit-tags">
+              <span class="toolkit-chip">Django</span>
+              <span class="toolkit-chip">Flask</span>
+              <span class="toolkit-chip">FastAPI</span>
+              <span class="toolkit-chip">Pandas</span>
+              <span class="toolkit-chip">NumPy</span>
+              <span class="toolkit-chip">Matplotlib</span>
+              <span class="toolkit-chip">Seaborn</span>
+              <span class="toolkit-chip">Bootstrap</span>
+              <span class="toolkit-chip">Tailwind CSS</span>
+              <span class="toolkit-chip">Scikit-learn</span>
+              <span class="toolkit-chip">Pydantic</span>
+              <span class="toolkit-chip">SQLAlchemy</span>
+            </div>
+          </div>
+
+          <div class="toolkit-row reveal">
+            <div class="toolkit-label">Tools &amp; Cloud</div>
+            <div class="toolkit-tags">
+              <span class="toolkit-chip">Git</span>
+              <span class="toolkit-chip">GitHub</span>
+              <span class="toolkit-chip">Oracle Cloud Infrastructure (OCI)</span>
+              <span class="toolkit-chip">Google Cloud APIs</span>
+              <span class="toolkit-chip">Docker</span>
+              <span class="toolkit-chip">Jupyter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03 / CREDENTIALS & EDUCATION (#credentials) — STATIC TWO-COLUMN LAYOUT
+         ====================================================================== -->
+    <section id="credentials" class="editorial-section">
       <div class="container">
         <div class="section-header reveal">
           <div>
@@ -1785,263 +1485,75 @@
           </div>
         </div>
 
-        <div class="credentials-stack">
-          <!-- Auto-Scrolling Verified Certifications Marquee -->
+        <div class="credentials-grid">
+          <!-- Static Verified Certifications List -->
           <div class="reveal">
-            <div class="cert-header-bar">
-              <h3 class="col-heading">Verified Certifications</h3>
-              <button type="button" class="marquee-toggle-btn" id="cert-marquee-toggle" aria-pressed="false" aria-label="Pause certifications auto-scroll">
-                <svg id="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="6" y="4" width="4" height="16"></rect>
-                  <rect x="14" y="4" width="4" height="16"></rect>
-                </svg>
-                <svg id="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span id="marquee-toggle-label">Pause</span>
-              </button>
-            </div>
-
-            <div class="cert-marquee" role="region" aria-label="Verified Certifications">
-              <div class="cert-track" id="cert-marquee-track">
-                <!-- Primary Set -->
-                <div class="cert-group">
-                  <a class="cert-card" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B18EE199DFE482FB0D20BDD3EFF6F9A57134CBFEF71C2AEB40C7665BC7702E64" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">Oracle</span>
-                    </div>
-                    <div class="cert-card-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</div>
-                    <div class="cert-card-footer">
-                      <span>Oct 2025</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" href="https://www.hackerrank.com/certificates/5acd80e407ff" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                          <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
-                          <path d="M3 12a9 3 0 0 0 18 0"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Fundamentals of SQL &amp; Data Manipulation</div>
-                    <div class="cert-card-footer">
-                      <span>Sep 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" href="https://www.udemy.com/certificate/UC-bfd6f738-9b8a-4c5a-bbe3-21a4251e11a7/" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="16 18 22 12 16 6"></polyline>
-                          <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">Udemy</span>
-                    </div>
-                    <div class="cert-card-title">The Complete Python Bootcamp</div>
-                    <div class="cert-card-footer">
-                      <span>Feb 2025</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" href="https://www.hackerrank.com/certificates/899fca64c1c8" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="4 17 10 11 4 5"></polyline>
-                          <line x1="12" y1="19" x2="20" y2="19"></line>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Python Programming Skill</div>
-                    <div class="cert-card-footer">
-                      <span>Sep 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" href="https://www.hackerrank.com/certificates/d27e275e380e" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                          <rect x="9" y="9" width="6" height="6"></rect>
-                          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Problem Solving — Python</div>
-                    <div class="cert-card-footer">
-                      <span>Aug 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
+            <h3 class="col-heading">Verified Certifications</h3>
+            <div class="cert-list">
+              <a class="cert-item" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B18EE199DFE482FB0D20BDD3EFF6F9A57134CBFEF71C2AEB40C7665BC7702E64" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="cert-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</div>
+                  <div class="cert-meta">Oracle &middot; Oct 2025</div>
                 </div>
+                <span class="cert-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
 
-                <!-- Duplicate Set for Seamless Infinite Loop -->
-                <div class="cert-group" aria-hidden="true">
-                  <a class="cert-card" tabindex="-1" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B18EE199DFE482FB0D20BDD3EFF6F9A57134CBFEF71C2AEB40C7665BC7702E64" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">Oracle</span>
-                    </div>
-                    <div class="cert-card-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</div>
-                    <div class="cert-card-footer">
-                      <span>Oct 2025</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" tabindex="-1" href="https://www.hackerrank.com/certificates/5acd80e407ff" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                          <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
-                          <path d="M3 12a9 3 0 0 0 18 0"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Fundamentals of SQL &amp; Data Manipulation</div>
-                    <div class="cert-card-footer">
-                      <span>Sep 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" tabindex="-1" href="https://www.udemy.com/certificate/UC-bfd6f738-9b8a-4c5a-bbe3-21a4251e11a7/" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="16 18 22 12 16 6"></polyline>
-                          <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">Udemy</span>
-                    </div>
-                    <div class="cert-card-title">The Complete Python Bootcamp</div>
-                    <div class="cert-card-footer">
-                      <span>Feb 2025</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" tabindex="-1" href="https://www.hackerrank.com/certificates/899fca64c1c8" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="4 17 10 11 4 5"></polyline>
-                          <line x1="12" y1="19" x2="20" y2="19"></line>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Python Programming Skill</div>
-                    <div class="cert-card-footer">
-                      <span>Sep 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-
-                  <a class="cert-card" tabindex="-1" href="https://www.hackerrank.com/certificates/d27e275e380e" target="_blank" rel="noopener noreferrer">
-                    <div class="cert-card-top">
-                      <span class="cert-icon-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                          <rect x="9" y="9" width="6" height="6"></rect>
-                          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-                        </svg>
-                      </span>
-                      <span class="cert-issuer-badge">HackerRank</span>
-                    </div>
-                    <div class="cert-card-title">Problem Solving — Python</div>
-                    <div class="cert-card-footer">
-                      <span>Aug 2024</span>
-                      <span class="cert-arrow">
-                        <span>Verify</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
+              <a class="cert-item" href="https://www.udemy.com/certificate/UC-bfd6f738-9b8a-4c5a-bbe3-21a4251e11a7/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="cert-title">The Complete Python Bootcamp</div>
+                  <div class="cert-meta">Udemy &middot; Feb 2025</div>
                 </div>
-              </div>
+                <span class="cert-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a class="cert-item" href="https://www.hackerrank.com/certificates/5acd80e407ff" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="cert-title">Fundamentals of SQL &amp; Data Manipulation</div>
+                  <div class="cert-meta">HackerRank &middot; Sep 2024</div>
+                </div>
+                <span class="cert-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a class="cert-item" href="https://www.hackerrank.com/certificates/899fca64c1c8" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="cert-title">Python Programming Skill</div>
+                  <div class="cert-meta">HackerRank &middot; Sep 2024</div>
+                </div>
+                <span class="cert-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a class="cert-item" href="https://www.hackerrank.com/certificates/d27e275e380e" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="cert-title">Problem Solving - Python</div>
+                  <div class="cert-meta">HackerRank &middot; Aug 2024</div>
+                </div>
+                <span class="cert-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
 
@@ -2085,184 +1597,30 @@
     </section>
 
     <!-- ======================================================================
-         TECHNICAL STACK (#stack)
-         ====================================================================== -->
-    <section id="stack" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-eyebrow">03 / Technical Stack</span>
-            <h2 class="section-title">Tools &amp; technologies I <span class="serif-italic">build</span> with.</h2>
-          </div>
-        </div>
-
-        <div class="stack-matrix">
-          <div class="stack-row reveal">
-            <div class="stack-category">Languages</div>
-            <div class="stack-items">
-              <span class="stack-chip">Python</span>
-              <span class="stack-chip">C / C++</span>
-              <span class="stack-chip">JavaScript</span>
-              <span class="stack-chip">Java (Fundamentals)</span>
-              <span class="stack-chip">HTML5</span>
-              <span class="stack-chip">CSS3</span>
-              <span class="stack-chip">SQL</span>
-            </div>
-          </div>
-
-          <div class="stack-row reveal">
-            <div class="stack-category">Frameworks &amp; Libraries</div>
-            <div class="stack-items">
-              <span class="stack-chip">Django</span>
-              <span class="stack-chip">Flask</span>
-              <span class="stack-chip">FastAPI</span>
-              <span class="stack-chip">Tailwind CSS</span>
-              <span class="stack-chip">Bootstrap</span>
-              <span class="stack-chip">Pandas</span>
-              <span class="stack-chip">NumPy</span>
-              <span class="stack-chip">Matplotlib</span>
-              <span class="stack-chip">Seaborn</span>
-              <span class="stack-chip">Scikit-learn</span>
-              <span class="stack-chip">Pydantic</span>
-            </div>
-          </div>
-
-          <div class="stack-row reveal">
-            <div class="stack-category">Databases</div>
-            <div class="stack-items">
-              <span class="stack-chip">PostgreSQL</span>
-              <span class="stack-chip">SQLite</span>
-              <span class="stack-chip">MongoDB</span>
-            </div>
-          </div>
-
-          <div class="stack-row reveal">
-            <div class="stack-category">AI, Cloud &amp; Tools</div>
-            <div class="stack-items">
-              <span class="stack-chip">Gemini API</span>
-              <span class="stack-chip">Groq API</span>
-              <span class="stack-chip">NVIDIA NIM</span>
-              <span class="stack-chip">Oracle Cloud (OCI)</span>
-              <span class="stack-chip">Google Cloud APIs</span>
-              <span class="stack-chip">Git &amp; GitHub</span>
-              <span class="stack-chip">Docker</span>
-              <span class="stack-chip">Jupyter</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         CREDENTIALS / CERTIFICATIONS (#credentials)
-         ====================================================================== -->
-    <section id="credentials" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-eyebrow">04 / Credentials</span>
-            <h2 class="section-title">Verified <span class="serif-italic">certifications</span> &amp; badges.</h2>
-          </div>
-        </div>
-
-        <div class="cert-ledger reveal">
-          <a class="cert-row" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B18EE199DFE482FB0D20BDD3EFF6F9A57134CBFEF71C2AEB40C7665BC7702E64" target="_blank" rel="noopener">
-            <span class="cert-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</span>
-            <span class="cert-issuer">Oracle</span>
-            <span class="cert-date">Oct 2025</span>
-            <span class="cert-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-
-          <a class="cert-row" href="https://www.udemy.com/certificate/UC-bfd6f738-9b8a-4c5a-bbe3-21a4251e11a7/" target="_blank" rel="noopener">
-            <span class="cert-title">The Complete Python Bootcamp</span>
-            <span class="cert-issuer">Udemy</span>
-            <span class="cert-date">Feb 2025</span>
-            <span class="cert-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-
-          <a class="cert-row" href="https://www.hackerrank.com/certificates/5acd80e407ff" target="_blank" rel="noopener">
-            <span class="cert-title">Fundamentals of SQL &amp; Data Manipulation</span>
-            <span class="cert-issuer">HackerRank</span>
-            <span class="cert-date">Sep 2024</span>
-            <span class="cert-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-
-          <a class="cert-row" href="https://www.hackerrank.com/certificates/899fca64c1c8" target="_blank" rel="noopener">
-            <span class="cert-title">Python Programming Skill</span>
-            <span class="cert-issuer">HackerRank</span>
-            <span class="cert-date">Sep 2024</span>
-            <span class="cert-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-
-          <a class="cert-row" href="https://www.hackerrank.com/certificates/d27e275e380e" target="_blank" rel="noopener">
-            <span class="cert-title">Problem Solving (Python)</span>
-            <span class="cert-issuer">HackerRank</span>
-            <span class="cert-date">Aug 2024</span>
-            <span class="cert-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         CONTACT (#contact)
+         04 / CONTACT (#contact)
          ====================================================================== -->
     <section id="contact" class="contact-section">
       <div class="container">
-        <span class="section-eyebrow reveal">05 / Contact</span>
-        <h2 class="contact-headline reveal">
-          Have a role, project, or <span class="serif-italic">idea</span> in mind?
+        <span class="section-index reveal">04 / Contact</span>
+        <h2 class="contact-title reveal">
+          Let&rsquo;s build something <span class="serif-italic">meaningful</span> together.
         </h2>
-        <p class="contact-sub reveal">
-          I'm actively looking for full-time fresher roles, internships, and collaborative software or AI projects. Reach out directly and I'll respond promptly.
+        <p class="contact-lead reveal">
+          Open to fresher software developer roles, internships, and collaborative web or AI projects. Reach out directly via email or connect below.
         </p>
 
-        <div class="contact-email-row reveal">
-          <a href="mailto:priyanshhrai819@gmail.com" class="contact-email-link">
-            priyanshhrai819@gmail.com
-          </a>
-          <button type="button" class="btn btn-secondary btn-sm copy-email-btn" data-email="priyanshhrai819@gmail.com">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="email-row reveal">
+          <a href="mailto:priyanshhrai819@gmail.com" class="email-link">priyanshhrai819@gmail.com</a>
+          <button type="button" id="copy-email-btn" class="btn btn-secondary" data-email="priyanshhrai819@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <span class="copy-label">Copy</span>
+            <span>Copy Email</span>
           </button>
         </div>
 
-        <div class="contact-meta-actions reveal">
-          <a href="tel:+919405629363" class="btn btn-ghost">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span>+91 94056 29363</span>
-          </a>
-
+        <div class="contact-actions reveal">
           <a href="resume.pdf" download="Priyansh_Rai_Resume.pdf" class="btn btn-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -2273,22 +1631,22 @@
           </a>
         </div>
 
-        <div class="social-row reveal">
-          <a href="https://www.linkedin.com/in/priyanshrai-india/" target="_blank" rel="noopener" class="social-link">
+        <div class="social-links reveal">
+          <a href="https://www.linkedin.com/in/priyanshrai-india/" target="_blank" rel="noopener noreferrer" class="social-link">
             <span>LinkedIn</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
-          <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener" class="social-link">
+          <a href="https://github.com/priyanshrai819" target="_blank" rel="noopener noreferrer" class="social-link">
             <span>GitHub</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
-          <a href="https://www.hackerrank.com/profile/priyanshhrai819" target="_blank" rel="noopener" class="social-link">
+          <a href="https://www.hackerrank.com/profile/priyanshhrai819" target="_blank" rel="noopener noreferrer" class="social-link">
             <span>HackerRank</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -2306,71 +1664,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Priyansh Rai</span>
-      <span>Pune, Maharashtra, India</span>
-      <a href="#top" class="back-to-top">
-        <span>Back to top</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="19" x2="12" y2="5"></line>
-          <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-      </a>
+      <span>Pune, India</span>
     </div>
   </footer>
 
-  <!-- ========================================================================
-       PROJECT ARCHITECTURE MODAL
-       ======================================================================== -->
-  <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div id="modal-meta" class="modal-meta">01 · Nov 2025 – Jan 2026</div>
-          <h3 id="modal-title" class="modal-title">Project Title</h3>
-        </div>
-        <button id="modal-close" class="icon-btn" aria-label="Close project details">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div>
-          <div class="modal-section-label">Overview</div>
-          <p id="modal-overview" class="modal-text"></p>
-        </div>
-
-        <div>
-          <div class="modal-section-label">Architecture &amp; Key Features</div>
-          <ul id="modal-features" class="modal-list"></ul>
-        </div>
-
-        <div>
-          <div class="modal-section-label">Technology Stack</div>
-          <div id="modal-stack" class="tech-tags" style="margin-bottom:0;"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <span class="mono" style="font-size:0.75rem;color:var(--subtle);">Press Esc to close</span>
-        <a id="modal-github" href="https://github.com/priyanshrai819" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-          <span>View on GitHub</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
+  <!-- Floating Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
-    <span id="toast-message">Email copied to clipboard</span>
+    <span>Email copied to clipboard</span>
   </div>
 
   <!-- ========================================================================
@@ -2380,29 +1683,133 @@
     (function () {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         6b. CERTIFICATIONS MARQUEE PAUSE / PLAY TOGGLE
-         ---------------------------------------------------------------------- */
-      const marqueeTrack = document.getElementById('cert-marquee-track');
-      const marqueeToggle = document.getElementById('cert-marquee-toggle');
-      const marqueeLabel = document.getElementById('marquee-toggle-label');
-      const iconPause = document.getElementById('icon-pause');
-      const iconPlay = document.getElementById('icon-play');
-
-      if (marqueeTrack && marqueeToggle) {
-        marqueeToggle.addEventListener('click', function () {
-          const isPaused = marqueeTrack.classList.toggle('paused');
-          marqueeToggle.setAttribute('aria-pressed', String(isPaused));
-          marqueeToggle.setAttribute('aria-label', isPaused ? 'Play certifications auto-scroll' : 'Pause certifications auto-scroll');
-          marqueeLabel.textContent = isPaused ? 'Play' : 'Pause';
-          iconPause.style.display = isPaused ? 'none' : 'block';
-          iconPlay.style.display = isPaused ? 'block' : 'none';
+      /* 1. THEME TOGGLE (Persisted via localStorage) */
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const current = document.documentElement.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('pr-portfolio-theme', next);
+          } catch (e) {}
         });
       }
 
-      /* ----------------------------------------------------------------------
-         7. SUBTLE SCROLL REVEAL (IntersectionObserver)
-         ---------------------------------------------------------------------- */
+      /* 2. LIVE PUNE IST CLOCK */
+      const clockTimeEl = document.getElementById('clock-time');
+      function updatePuneClock() {
+        if (!clockTimeEl) return;
+        try {
+          const now = new Date();
+          const formatted = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+          clockTimeEl.textContent = formatted + ' IST';
+        } catch (e) {
+          clockTimeEl.textContent = 'IST';
+        }
+      }
+      updatePuneClock();
+      setInterval(updatePuneClock, 1000);
+
+      /* 3. MOBILE NAVIGATION DRAWER */
+      const drawer = document.getElementById('mobile-drawer');
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setDrawer(open) {
+        if (!drawer || !openBtn) return;
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () { setDrawer(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
+      /* 4. PROJECT CATEGORY FILTERING */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', String(isActive));
+          });
+
+          projectCards.forEach(function (card) {
+            const cats = (card.getAttribute('data-categories') || '').split(' ');
+            const match = filter === 'all' || cats.indexOf(filter) !== -1;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* 5. EXPANDABLE PROJECT ARCHITECTURE PANELS */
+      const detailToggles = document.querySelectorAll('.details-toggle');
+      detailToggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const panelId = toggle.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          if (!panel) return;
+          const isOpen = panel.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      /* 6. ONE-CLICK EMAIL COPY + TOAST */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast() {
+        if (!toast) return;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email') || 'priyanshhrai819@gmail.com';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast();
+          } catch (e) {}
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* 7. SUBTLE SCROLL REVEAL */
       const revealEls = document.querySelectorAll('.reveal');
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
