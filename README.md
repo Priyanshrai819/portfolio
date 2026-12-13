@@ -1,2 +1,1 @@
-#Here is the Portfolio link to visit:
- <link rel="Portfolio" href="[https://example.com](https://priyanshrai819.github.io/portfolio/)">
+Check out my [Portfolio](https://priyanshrai819.github.io/portfolio/) to see my projects!
