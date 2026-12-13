@@ -1,0 +1,47 @@
+{
+  "name": "PRIYANSH RAI",
+  "email": "priyanshhrai819@gmail.com",
+  "phone": "9405629363",
+  "skills": [
+    "Python",
+    "C/C++",
+    "JavaScript",
+    "Java Fundamentals",
+    "HTML",
+    "CSS",
+    "SQL",
+    "Postgres",
+    "MongoDB",
+    "Django",
+    "Flask",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "Seaborn",
+    "Bootstrap",
+    "TailwindCSS",
+    "Scikit-learn",
+    "Git",
+    "Github",
+    "OCI",
+    "Google Cloud APIs",
+    "Jupyter"
+  ],
+  "mini_requirement": "As a Computer Science student, I enjoy turning ideas into practical solutions through coding and problem-solving. I have hands-on experience with Python, Django, SQL, and web development through personal projects. I am looking for an opportunity to start my career as a fresher, put my skills into practice, learn from experienced professionals, and grow into a capable software developer while contributing to meaningful projects.",
+  "experiences": [],
+  "total_exprerience": null,
+  "education": "Vishwakarma College of Arts Commerce and Science, Pursuing BSc Computer Science, Kondhwa, Pune; Vishwakarma Vidyalaya, PCM, HSC, 62.17%, Bibwewadi, Pune; Flying Birds School, SSC, 71.20%, Ambegaon Budruk",
+  "projects": {
+    "theHelpers": "Developed a full-stack, two-sided marketplace platform designed to connect individuals requiring immediate assistance with local \"helpers.\" The system streamlines task delegation by providing a seamless interface for posting requests and managing service fulfillment. Architected the backend using Django to handle complex user roles. Engineered key features including real-time request tracking, a secure chat system, user authentication, a responsive dashboard for task management, an integrated payment gateway, and automated mail support.",
+    "NutriTrack": "Built a web app for tracking daily fitness, workouts, and nutrition without relying on third-party calorie databases. Powered by a Flask backend with SQLAlchemy and SQLite, it lets users log everyday meals and exercises, automatically calculating calories, protein, and macros using LLM(API call) with the prompt for every different logs with less tokens usage for longer time so they can stay on top of their fitness goals.",
+    "TalkToContent": "Built TalkToContent, a web app that summarizes multi-modal content and lets users chat directly with their files instead of digging through them manually. Powered by a FastAPI backend, it pairs with the Gemini API with NVIDIA NIM to run a RAG pipeline that pulls clear, accurate answers straight from uploaded material.",
+    "Resume-Evaluator": "Built an automated resume screening tool compares resume against a job description, and scores the match out of 100-pointing out missing skills ,issues,recommendation ,and what to improve with the short feedback. Powered by the Groq API, it splits the workflow into three focused steps (parsing the job post, parsing the resume, and evaluating the fit), using resume to pull the text and Pydantic to keep the LLM's JSON outputs clean and reliable."
+  },
+  "certifications": [
+    "Oracle Cloud Infrastructure Certified AI Foundations Associate Oct 2025 - Oracle",
+    "Foundamentals of SQL & Data Manipulation Sep 2024 - HackerRank",
+    "The Complete Python Bootcamp Feb 2025 - Udemy",
+    "Python Programming Skill Sep 2024 - HackerRank",
+    "Problem Solving - Python Aug 2024 - HackerRank"
+  ]
+}
