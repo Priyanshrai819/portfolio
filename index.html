@@ -1900,7 +1900,8 @@
      ══════════════════════════════════════════════ */
   // const API_BASE_URL = "";
   const API_BASE_URL = "https://priyansh-rai-portfolio.onrender.com";
-
+  // Silently wake up the Render backend as soon as the visitor opens your portfolio
+  if (API_BASE_URL) fetch(`${API_BASE_URL}/`).catch(() => {});
   // ── THEME TOGGLE ──
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
